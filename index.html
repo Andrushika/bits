@@ -2,31 +2,64 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bits: small browser tools</title>
-<meta name="description" content="Small, single-purpose browser tools. No login, no ads, zero data collection.">
+<title>Bits: things I've made</title>
+<meta name="description" content="Small tools by Andrew Chang: Fretboard, a web app for learning the notes on a guitar, and Bits Sweep, a Chrome extension for deleting ChatGPT chats in bulk.">
 <link rel="canonical" href="https://bits.andrushika.com/">
-<link rel="icon" href="favicon.png"><link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="home.css">
 </head>
 <body>
-<header class="top"><a class="home" href="./">Bits</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms &amp; refunds</a></nav></header>
-<main>
-  <h1>Small tools that do one chore well.</h1>
-  <p class="lead">Single-purpose browser extensions. No login, no ads, zero data collection.</p>
-  <h2>Tools</h2>
-  <div class="grid">
-    <a class="card" href="bulk-delete-chatgpt-chats/" style="text-decoration:none;color:inherit">
-      <div style="display:flex;gap:12px;align-items:center"><img src="bulk-delete-chatgpt-chats/img/icon.png" width="44" height="44" alt=""><h3>Bits Sweep</h3></div>
-      <p style="margin-top:8px">Select, filter and preview, then bulk delete, archive or unarchive your ChatGPT conversations. Chrome extension.</p>
-    </a>
-  </div>
-  <h2>Guides</h2>
-  <div class="grid">
-    <a class="card" href="bulk-delete-chatgpt-chats/how-to-delete-multiple-chatgpt-chats/" style="text-decoration:none;color:inherit">
-      <h3>How to delete multiple ChatGPT chats at once</h3>
-      <p style="margin-top:8px">ChatGPT can delete one chat or all of them, but not a selection. Every option, built in or not.</p>
-    </a>
-  </div>
-  <footer><span>© 2026 Bits</span><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms &amp; refunds</a><span>Contact: <a href="mailto:support@andrushika.com">support@andrushika.com</a></span></footer>
-</main>
+<div class="wrap">
+  <header class="top">
+    <a class="mark" href="./">Bits<span>.</span></a>
+    <nav><a href="https://github.com/Andrushika">GitHub ↗</a></nav>
+  </header>
+
+  <section class="intro">
+    <h1>Things I've <em>made</em></h1>
+    <p>Hi, I'm Andrew Chang! Here are a few small tools you can play with right on this page.</p>
+  </section>
+
+  <article class="item">
+    <div class="num" aria-hidden="true">02</div>
+    <div class="text">
+      <div class="meta">2026 · Web app · Free</div>
+      <h2>Fretboard</h2>
+      <p>Learn the notes on the guitar neck, then test yourself until you know them.</p>
+      <div class="links"><a href="fretboard/">Open ↗</a><a href="https://github.com/Andrushika/guitar-fretboard">Source ↗</a></div>
+    </div>
+    <div class="demo">
+      <div class="neck"><div class="frets" id="frets"></div></div>
+      <div class="fret-nums" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+      <div class="hint">↑ tap a fret</div>
+    </div>
+  </article>
+
+  <article class="item">
+    <div class="num" aria-hidden="true">01</div>
+    <div class="text">
+      <div class="meta">2026 · Chrome extension</div>
+      <h2>Bits Sweep</h2>
+      <p>Delete or archive many ChatGPT chats at once, instead of one by one.</p>
+      <div class="links">
+        <a href="bulk-delete-chatgpt-chats/">Page ↗</a>
+        <a href="https://chromewebstore.google.com/detail/bits-sweep-bulk-delete-ch/cflelaopjceleomngmkknnjgfpnecbge">Chrome Web Store ↗</a>
+        <a href="bulk-delete-chatgpt-chats/how-to-delete-multiple-chatgpt-chats/">Guide ↗</a>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="panel" id="sweep" role="img" aria-label="Three ChatGPT chats get ticked, then swept away">
+        <div class="panel-bar"><span>Bulk manage chats</span><span class="panel-btn">Delete selected</span></div>
+      </div>
+    </div>
+  </article>
+
+  <footer>
+    <a href="mailto:support@andrushika.com">support@andrushika.com</a>
+    <span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+  </footer>
+</div>
+<script src="home.js"></script>
 </body>
 </html>

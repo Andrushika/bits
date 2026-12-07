@@ -1,0 +1,74 @@
+/* Home page only. The product, legal and guide pages keep style.css. */
+@font-face{font-family:Fraunces;src:url(fonts/fraunces.woff2) format("woff2");font-weight:400 800;font-style:normal;font-display:swap}
+@font-face{font-family:Fraunces;src:url(fonts/fraunces-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+:root{--paper:#fbf7f1;--ink:#2a221d;--muted:#7a6c60;--line:#e6dccf;--card:#fff;--brand:#c93a14;--amber:#f5b323;--select:#fdf0d8;--neck:#4a3426}
+@media (prefers-color-scheme:dark){:root{--paper:#1a1512;--ink:#f3ebe2;--muted:#b3a597;--line:#3a2f28;--card:#231c18;--brand:#f5b323;--select:#3d2f17}}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:17px/1.55 -apple-system,"Segoe UI","PingFang TC","Noto Sans TC",Helvetica,Arial,sans-serif}
+a{color:inherit}
+.mono,.meta,nav a,.links a,.hint,.fret-nums,footer{font-family:"Plex Mono",ui-monospace,Menlo,monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+header.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0}
+.mark{font:800 22px/1 Fraunces,Georgia,serif;letter-spacing:-.5px;text-decoration:none}
+.mark span{color:var(--brand)}
+nav a{font-weight:500;font-size:13px;text-transform:uppercase;letter-spacing:.08em;text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--brand)}
+
+.intro{padding:64px 0 52px;border-bottom:1.5px solid var(--ink)}
+.intro h1{font:600 clamp(52px,10vw,124px)/.92 Fraunces,Georgia,serif;letter-spacing:-.04em;margin:0}
+.intro h1 em{font-style:italic;font-weight:400;color:var(--brand)}
+.intro p{margin:22px 0 0;color:var(--muted);font-size:18px}
+
+.item{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1.25fr);gap:32px;padding:60px 0;border-bottom:1px solid var(--line);align-items:center}
+.num{font:400 64px/1 Fraunces,Georgia,serif;color:transparent;-webkit-text-stroke:1.2px var(--ink);align-self:start}
+.meta{font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.item h2{font:800 clamp(42px,6vw,68px)/1 Fraunces,Georgia,serif;letter-spacing:-.03em;margin:10px 0 14px}
+.item p{margin:0 0 18px;max-width:24em}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.links a{font-weight:500;font-size:14px;text-decoration:none;border-bottom:1.5px solid var(--brand);padding-bottom:2px}
+.links a:hover{color:var(--brand)}
+
+/* Fretboard demo: frets 0–7, tap to see the note */
+.neck{background:var(--neck);border-radius:10px;padding:12px 10px 10px 0;box-shadow:0 24px 40px -24px rgba(60,30,10,.6)}
+.frets{display:grid;grid-template-columns:44px repeat(7,1fr)}
+.cell{all:unset;box-sizing:border-box;height:38px;position:relative;cursor:pointer;border-right:2px solid #c9c4bb}
+.cell.open{border-right:6px solid #efe6d2}
+.cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--w,1.5px);transform:translateY(-50%);background:#e6d9bd}
+.cell.open::before{left:22px}
+.cell:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.note{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 -apple-system,sans-serif;background:#f3ece0;color:#2a221d;transform:scale(0);transition:transform .18s}
+.cell.on .note{transform:scale(1)}
+.cell.hit .note{background:#c93a14;color:#fff}
+.fret-nums{display:grid;grid-template-columns:44px repeat(7,1fr);font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
+.hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+/* Bits Sweep demo: three chats get ticked, then swept away, on a loop */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 24px 40px -24px rgba(60,30,10,.45);overflow:hidden;min-height:288px}
+.panel-bar{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;margin-bottom:8px}
+.panel-btn{background:#c93a14;color:#fff;border-radius:8px;padding:6px 12px}
+.chat{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;margin:4px 0;font-size:14px;max-height:40px;transition:all .45s}
+.chat .box{width:16px;height:16px;flex:none;border:1.5px solid var(--muted);border-radius:4px;display:grid;place-items:center;font-size:11px;color:transparent}
+.chat.sel{background:var(--select)}
+.chat.sel .box{background:var(--amber);border-color:var(--amber);color:#2a221d}
+.chat.gone{opacity:0;transform:translateX(40px);max-height:0;margin:0;padding-top:0;padding-bottom:0}
+.chat time{margin-left:auto;color:var(--muted);font-size:12px}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:36px 0 56px;font-size:13px;color:var(--muted)}
+footer a{text-decoration:none}
+footer a:hover{color:var(--brand)}
+
+@media (max-width:760px){
+  .item{grid-template-columns:1fr;gap:16px;padding:44px 0}
+  .num{font-size:44px}
+  .demo{margin-top:12px}
+  .frets,.fret-nums{grid-template-columns:30px repeat(7,1fr)}
+  .cell{height:34px}
+  .cell.open::before{left:14px}
+}
+@media (prefers-reduced-motion:reduce){.note,.chat{transition:none}}
