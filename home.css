@@ -4,8 +4,8 @@
 @font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
-:root{--paper:#fbf7f1;--ink:#2a221d;--muted:#7a6c60;--line:#e6dccf;--card:#fff;--brand:#c93a14;--amber:#f5b323;--select:#fdf0d8;--neck:#4a3426}
-@media (prefers-color-scheme:dark){:root{--paper:#1a1512;--ink:#f3ebe2;--muted:#b3a597;--line:#3a2f28;--card:#231c18;--brand:#f5b323;--select:#3d2f17}}
+:root{--paper:#f4fafb;--ink:#0d1f24;--muted:#557077;--line:#d4e5e8;--card:#fff;--brand:#0789a8;--brand-ink:#fff;--select:#dcf2f6;--neck:#4a3426;--shadow:rgba(10,60,70,.3)}
+@media (prefers-color-scheme:dark){:root{--paper:#081417;--ink:#e6f4f6;--muted:#8fb0b6;--line:#1a2e33;--card:#0f1f23;--brand:#4fd8f0;--brand-ink:#04191d;--select:#123138;--shadow:rgba(0,0,0,.6)}}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -35,27 +35,27 @@ nav a:hover{color:var(--brand)}
 .links a:hover{color:var(--brand)}
 
 /* Fretboard demo: frets 0–7, tap to see the note */
-.neck{background:var(--neck);border-radius:10px;padding:12px 10px 10px 0;box-shadow:0 24px 40px -24px rgba(60,30,10,.6)}
+.neck{background:var(--neck);border-radius:10px;padding:12px 10px 10px 0;box-shadow:0 24px 40px -24px var(--shadow)}
 .frets{display:grid;grid-template-columns:44px repeat(7,1fr)}
 .cell{all:unset;box-sizing:border-box;height:38px;position:relative;cursor:pointer;border-right:2px solid #c9c4bb}
 .cell.open{border-right:6px solid #efe6d2}
 .cell::before{content:"";position:absolute;left:0;right:0;top:50%;height:var(--w,1.5px);transform:translateY(-50%);background:#e6d9bd}
 .cell.open::before{left:22px}
-.cell:focus-visible{outline:2px solid var(--amber);outline-offset:-2px}
+.cell:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
 .note{position:absolute;left:50%;top:50%;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font:800 12px/1 -apple-system,sans-serif;background:#f3ece0;color:#2a221d;transform:scale(0);transition:transform .18s}
 .cell.on .note{transform:scale(1)}
-.cell.hit .note{background:#c93a14;color:#fff}
+.cell.hit .note{background:var(--brand);color:var(--brand-ink)}
 .fret-nums{display:grid;grid-template-columns:44px repeat(7,1fr);font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
 .hint{font-size:12px;color:var(--muted);margin-top:8px}
 
 /* Bits Sweep demo: three chats get ticked, then swept away, on a loop */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 24px 40px -24px rgba(60,30,10,.45);overflow:hidden;min-height:288px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 24px 40px -24px var(--shadow);overflow:hidden;min-height:288px}
 .panel-bar{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;margin-bottom:8px}
-.panel-btn{background:#c93a14;color:#fff;border-radius:8px;padding:6px 12px}
+.panel-btn{background:var(--brand);color:var(--brand-ink);border-radius:8px;padding:6px 12px}
 .chat{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;margin:4px 0;font-size:14px;max-height:40px;transition:all .45s}
 .chat .box{width:16px;height:16px;flex:none;border:1.5px solid var(--muted);border-radius:4px;display:grid;place-items:center;font-size:11px;color:transparent}
 .chat.sel{background:var(--select)}
-.chat.sel .box{background:var(--amber);border-color:var(--amber);color:#2a221d}
+.chat.sel .box{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
 .chat.gone{opacity:0;transform:translateX(40px);max-height:0;margin:0;padding-top:0;padding-bottom:0}
 .chat time{margin-left:auto;color:var(--muted);font-size:12px}
 
