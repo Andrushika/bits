@@ -4,8 +4,8 @@
 @font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
-:root{--paper:#fff;--ink:#0d1f24;--muted:#557077;--line:#e4e8e9;--card:#fff;--brand:#0789a8;--brand-ink:#fff;--select:#dcf2f6;--neck:#4a3426;--shadow:rgba(10,60,70,.3)}
-@media (prefers-color-scheme:dark){:root{--paper:#0e1011;--ink:#e6f4f6;--muted:#8fb0b6;--line:#25292a;--card:#16191a;--brand:#4fd8f0;--brand-ink:#04191d;--select:#123138;--shadow:rgba(0,0,0,.6)}}
+:root{--paper:#fff;--ink:#0d1f24;--muted:#557077;--line:#e4e8e9;--card:#fff;--brand:#0789a8;--brand-ink:#fff;--neck:#4a3426;--shadow:rgba(10,60,70,.3)}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1011;--ink:#e6f4f6;--muted:#8fb0b6;--line:#25292a;--card:#16191a;--brand:#4fd8f0;--brand-ink:#04191d;--shadow:rgba(0,0,0,.6)}}
 
 *{box-sizing:border-box}
 html,body{margin:0}
@@ -48,14 +48,14 @@ nav a:hover{color:var(--brand)}
 .fret-nums{display:grid;grid-template-columns:44px repeat(7,1fr);font-size:11px;color:var(--muted);text-align:center;margin-top:6px}
 .hint{font-size:12px;color:var(--muted);margin-top:8px}
 
-/* Bits Sweep demo: three chats get ticked, then swept away, on a loop */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 24px 40px -24px var(--shadow);overflow:hidden;min-height:288px}
+/* Bits Sweep demo: three chats get ticked, then swept away, on a loop. It keeps Bits Sweep's own orange, like its page and video. */
+.panel{--sweep:#c93a14;--sweep-ink:#fff;--sweep-sel:#fdf0d8;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:0 24px 40px -24px var(--shadow);overflow:hidden;min-height:288px}
 .panel-bar{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:13px;margin-bottom:8px}
-.panel-btn{background:var(--brand);color:var(--brand-ink);border-radius:8px;padding:6px 12px}
+.panel-btn{background:var(--sweep);color:var(--sweep-ink);border-radius:8px;padding:6px 12px}
 .chat{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;margin:4px 0;font-size:14px;max-height:40px;transition:all .45s}
 .chat .box{width:16px;height:16px;flex:none;border:1.5px solid var(--muted);border-radius:4px;display:grid;place-items:center;font-size:11px;color:transparent}
-.chat.sel{background:var(--select)}
-.chat.sel .box{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chat.sel{background:var(--sweep-sel)}
+.chat.sel .box{background:var(--sweep);border-color:var(--sweep);color:var(--sweep-ink)}
 .chat.gone{opacity:0;transform:translateX(40px);max-height:0;margin:0;padding-top:0;padding-bottom:0}
 .chat time{margin-left:auto;color:var(--muted);font-size:12px}
 
@@ -71,4 +71,5 @@ footer a:hover{color:var(--brand)}
   .cell{height:34px}
   .cell.open::before{left:14px}
 }
+@media (prefers-color-scheme:dark){.panel{--sweep:#f5b323;--sweep-ink:#2a1f14;--sweep-sel:#3d2f17}}
 @media (prefers-reduced-motion:reduce){.note,.chat{transition:none}}
