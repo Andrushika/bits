@@ -4,8 +4,8 @@
 @font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(fonts/plex-mono-500.woff2) format("woff2");font-weight:500;font-display:swap}
 
-:root{--paper:#f4fafb;--ink:#0d1f24;--muted:#557077;--line:#d4e5e8;--card:#fff;--brand:#0789a8;--brand-ink:#fff;--select:#dcf2f6;--neck:#4a3426;--shadow:rgba(10,60,70,.3)}
-@media (prefers-color-scheme:dark){:root{--paper:#081417;--ink:#e6f4f6;--muted:#8fb0b6;--line:#1a2e33;--card:#0f1f23;--brand:#4fd8f0;--brand-ink:#04191d;--select:#123138;--shadow:rgba(0,0,0,.6)}}
+:root{--paper:#fff;--ink:#0d1f24;--muted:#557077;--line:#e4e8e9;--card:#fff;--brand:#0789a8;--brand-ink:#fff;--select:#dcf2f6;--neck:#4a3426;--shadow:rgba(10,60,70,.3)}
+@media (prefers-color-scheme:dark){:root{--paper:#0e1011;--ink:#e6f4f6;--muted:#8fb0b6;--line:#25292a;--card:#16191a;--brand:#4fd8f0;--brand-ink:#04191d;--select:#123138;--shadow:rgba(0,0,0,.6)}}
 
 *{box-sizing:border-box}
 html,body{margin:0}
